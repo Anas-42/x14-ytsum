@@ -16,7 +16,7 @@ Fallbacks are automatic. After a pre-flight check (step 0), the tool tries **ste
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Known limitations and the workarounds in place |
 | [docs/PROVIDERS.md](docs/PROVIDERS.md) | Transcript and speech-recognition providers: prices, limits, recommendation, Arabic accuracy benchmark |
 | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | Feasibility experiments behind the design decisions |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (also [.docx](docs/ARCHITECTURE.docx)) | Plan for running this at 500 videos/day (Task 2), 4 pages; full version in [ARCHITECTURE_DETAILED.md](docs/ARCHITECTURE_DETAILED.md) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (also [.docx](docs/ARCHITECTURE.docx)) | Plan for running this at 500 videos/day (Task 2), 4 pages |
 | [TIME_LOG.docx](TIME_LOG.docx) | Time log by activity |
 
 **Actual time spent: 11 h 14 min** (breakdown in TIME_LOG.docx).

@@ -1,6 +1,6 @@
 # Architecture: from PoC to 500 videos/day
 
-**Goal:** run the PoC as a production service (iOS + web) for about **500 videos/day** in Arabic and English. Numbers are **measured** in our runs (TEST_RESULTS.md), **verified** from public sources on 2026-12-23, or marked as **assumptions**. Sources and detail: ARCHITECTURE_DETAILED.md.
+**Goal:** run the PoC as a production service (iOS + web) for about **500 videos/day** in Arabic and English. Numbers are **measured** in our runs (TEST_RESULTS.md), **verified** from public sources on 2026-12-23, or marked as **assumptions**.
 
 ## 1. Key decisions
 

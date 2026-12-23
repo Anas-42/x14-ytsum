@@ -1,5 +1,5 @@
 """Track selection + cleaning tests. Track lists mirror REAL videos found on 2026-12-23
-(see docs/TEST_VIDEOS.md), including YouTube metadata errors."""
+(see docs/TEST_RESULTS.md), including YouTube metadata errors."""
 
 import pytest
 
