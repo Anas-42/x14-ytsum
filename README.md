@@ -21,6 +21,16 @@ Fallbacks are automatic. After a pre-flight check (step 0), the tool tries **ste
 
 **Actual time spent: 11 h 14 min** (breakdown in TIME_LOG.docx).
 
+### Demo video
+
+[![Watch the demo video](docs/demo-thumb.png)](docs/demo.mp4)
+
+[docs/demo.mp4](docs/demo.mp4) (2 min 49 s, no sound, captioned). It shows a real run on an Arabic video without captions (automatic fallback to Gemini), key points that jump the video, the searchable transcript, the fallback chain with time and cost per stage, cached examples, a 1 h 17 min video, and the no-speech error.
+
+| Fallback chain, time and cost per stage | No speech: clear error, no made-up summary |
+|---|---|
+| ![Fallback chain](docs/screenshot-fallback-chain.png) | ![No speech found](docs/screenshot-no-speech.png) |
+
 ### Try it in 1 minute (web demo)
 
 ```bash
