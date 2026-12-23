@@ -17,7 +17,7 @@ Fallbacks are automatic. The tool tries **captions → Gemini (YouTube URL) → 
 | [docs/PROVIDERS.md](docs/PROVIDERS.md) | Transcript and speech-recognition providers: prices, limits, recommendation, Arabic accuracy benchmark |
 | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | Feasibility experiments behind the design decisions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (also [.docx](docs/ARCHITECTURE.docx)) | Plan for running this at 500 videos/day (Task 2), 4 pages; full version in [ARCHITECTURE_DETAILED.md](docs/ARCHITECTURE_DETAILED.md) |
-| [TIME_LOG.md](TIME_LOG.md) | Actual time spent |
+| [TIME_LOG.docx](TIME_LOG.docx) | Actual time spent (11 h 14 min) |
 
 ---
 
