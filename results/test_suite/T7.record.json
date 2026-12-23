@@ -1,0 +1,43 @@
+{
+  "id": "T7",
+  "video": "oRZfDIy_nZE",
+  "lang": "en",
+  "purpose": "AR podcast 1h17, auto captions only (>60 min)",
+  "expected": "low captions → gemini_video, ~16 windows",
+  "order": null,
+  "run_at": "2026-12-23T21:23:00",
+  "status": "ok",
+  "first_run_s": 86.18,
+  "cached_run_s": 0.0021,
+  "cache_hit": true,
+  "title": "كيف تكون أكثر وعيًا بذاتك؟ | بودكاست الهنوف",
+  "duration_min": 77.4,
+  "source": "gemini_video",
+  "models": "gemini-3-flash-preview",
+  "transcript_lang": "ar",
+  "quality": "medium",
+  "chain": "captions:rejected → gemini_video:ok",
+  "segments": 732,
+  "longest_line_s": 10.0,
+  "evidence": {},
+  "words_per_min": 140.0,
+  "translated": true,
+  "key_points": 8,
+  "summary_model": "gemini-3.6-flash",
+  "timing": {
+    "preflight": 0.66,
+    "transcript": 43.56,
+    "translation": 36.18,
+    "summary": 5.76,
+    "total": 86.16
+  },
+  "cost_usd": 0.37106,
+  "unpriced_models": [],
+  "api_calls": 30,
+  "warnings": [
+    "Recovered 40 segment(s) in skipped gap 0:31:38-0:35:00.",
+    "Recovered 16 segment(s) in skipped gap 0:41:58-0:45:00.",
+    "Recovered 29 segment(s) in skipped gap 0:57:18-1:00:00.",
+    "Split 39 transcript line(s) longer than 10 s; times inside those lines are estimated from text length (approximate)."
+  ]
+}

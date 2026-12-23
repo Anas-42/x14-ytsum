@@ -1,0 +1,16 @@
+{
+  "id": "E4",
+  "video": "https://vimeo.com/123456",
+  "lang": "en",
+  "purpose": "Not a YouTube link",
+  "expected": "INVALID_URL",
+  "order": null,
+  "run_at": "2026-12-23T21:26:23",
+  "status": "error",
+  "code": "INVALID_URL",
+  "message": "Not a recognisable YouTube video link: 'https://vimeo.com/123456'",
+  "first_run_s": 0.0,
+  "attempts": null,
+  "repeat_code": "INVALID_URL",
+  "repeat_s": 0.0
+}

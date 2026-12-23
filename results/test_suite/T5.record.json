@@ -1,0 +1,43 @@
+{
+  "id": "T5",
+  "video": "9hz6WiWEBA4",
+  "lang": "ar",
+  "purpose": "AR lesson 16.6 min, NO captions at all",
+  "expected": "captions skipped (no tracks) → gemini_video",
+  "order": null,
+  "run_at": "2026-12-23T21:22:20",
+  "status": "ok",
+  "first_run_s": 29.46,
+  "cached_run_s": 0.0011,
+  "cache_hit": true,
+  "title": "أسهل شرح درس التمييز نحو الصف الثانى الإعدادى الترم الثانى",
+  "duration_min": 16.6,
+  "source": "gemini_video",
+  "models": "gemini-3-flash-preview",
+  "transcript_lang": "ar",
+  "quality": "medium",
+  "chain": "captions:failed → gemini_video:ok",
+  "segments": 172,
+  "longest_line_s": 10.0,
+  "evidence": {},
+  "words_per_min": 147.0,
+  "translated": false,
+  "key_points": 7,
+  "summary_model": "gemini-3.6-flash",
+  "timing": {
+    "preflight": 0.45,
+    "transcript": 19.99,
+    "translation": 0.0,
+    "summary": 9.01,
+    "total": 29.45
+  },
+  "cost_usd": 0.06403,
+  "unpriced_models": [],
+  "api_calls": 7,
+  "warnings": [
+    "Recovered 35 segment(s) in skipped gap 0:06:38-0:10:00.",
+    "Recovered 36 segment(s) in skipped gap 0:11:07-0:15:00.",
+    "Split 1 transcript line(s) longer than 10 s; times inside those lines are estimated from text length (approximate).",
+    "Transcript is already in 'ar'; no translation needed."
+  ]
+}

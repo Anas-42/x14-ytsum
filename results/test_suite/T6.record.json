@@ -1,0 +1,40 @@
+{
+  "id": "T6",
+  "video": "GOqEl4ADyVk",
+  "lang": "en",
+  "purpose": "EN interview 1h50, auto captions only (>60 min)",
+  "expected": "captions_auto (medium) accepted; long transcript",
+  "order": null,
+  "run_at": "2026-12-23T21:22:50",
+  "status": "ok",
+  "first_run_s": 10.05,
+  "cached_run_s": 0.0034,
+  "cache_hit": true,
+  "title": "TOM HOLLAND: How Tom Overcame Social Anxiety- The Mindset That Changed Everything!",
+  "duration_min": 110.9,
+  "source": "captions_auto",
+  "models": "youtube_asr",
+  "transcript_lang": "en",
+  "quality": "medium",
+  "chain": "captions:ok",
+  "segments": 3267,
+  "longest_line_s": 8.6,
+  "evidence": {},
+  "words_per_min": 228.0,
+  "translated": false,
+  "key_points": 7,
+  "summary_model": "gemini-3.6-flash",
+  "timing": {
+    "preflight": 0.54,
+    "transcript": 3.26,
+    "translation": 0.0,
+    "summary": 6.24,
+    "total": 10.04
+  },
+  "cost_usd": 0.05938,
+  "unpriced_models": [],
+  "api_calls": 1,
+  "warnings": [
+    "Transcript is already in 'en'; no translation needed."
+  ]
+}

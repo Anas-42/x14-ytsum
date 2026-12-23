@@ -1,0 +1,29 @@
+{
+  "id": "E1",
+  "video": "HQOll8Lwvts",
+  "lang": "en",
+  "purpose": "Instrumental piano, no speech",
+  "expected": "NO_SPEECH, no summary",
+  "order": null,
+  "run_at": "2026-12-23T21:26:16",
+  "status": "error",
+  "code": "NO_SPEECH",
+  "message": "No usable speech was found in this video, so no summary was generated.",
+  "first_run_s": 5.91,
+  "attempts": [
+    {
+      "source": "captions",
+      "status": "failed",
+      "reason": "No caption tracks exist (official captions.list); skipped scraping.",
+      "elapsed_s": 0.69
+    },
+    {
+      "source": "gemini_video",
+      "status": "rejected",
+      "reason": "no speech: Only 0 real words found (minimum 25).",
+      "elapsed_s": 4.76
+    }
+  ],
+  "repeat_code": "NO_SPEECH",
+  "repeat_s": 0.0012
+}

@@ -1,0 +1,41 @@
+{
+  "id": "T4",
+  "video": "KW9YVRiNAqE",
+  "lang": "en",
+  "purpose": "AR Egyptian podcast 35 min, auto captions only",
+  "expected": "auto-AR captions rejected (low) → gemini_video",
+  "order": null,
+  "run_at": "2026-12-23T21:21:30",
+  "status": "ok",
+  "first_run_s": 50.7,
+  "cached_run_s": 0.002,
+  "cache_hit": true,
+  "title": "بودكاست كلام المال | الحلقة الأولى: إزاي تبدأ تحوش من مرتبك؟",
+  "duration_min": 35.1,
+  "source": "gemini_video",
+  "models": "gemini-3-flash-preview",
+  "transcript_lang": "ar",
+  "quality": "medium",
+  "chain": "captions:rejected → gemini_video:ok",
+  "segments": 327,
+  "longest_line_s": 10.0,
+  "evidence": {},
+  "words_per_min": 140.0,
+  "translated": true,
+  "key_points": 8,
+  "summary_model": "gemini-3.6-flash",
+  "timing": {
+    "preflight": 0.57,
+    "transcript": 27.36,
+    "translation": 18.03,
+    "summary": 4.73,
+    "total": 50.69
+  },
+  "cost_usd": 0.16753,
+  "unpriced_models": [],
+  "api_calls": 15,
+  "warnings": [
+    "Recovered 23 segment(s) in skipped gap 0:11:38-0:15:00.",
+    "Split 57 transcript line(s) longer than 10 s; times inside those lines are estimated from text length (approximate)."
+  ]
+}

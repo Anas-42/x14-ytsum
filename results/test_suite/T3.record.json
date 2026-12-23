@@ -1,0 +1,41 @@
+{
+  "id": "T3",
+  "video": "MOm8GWHuTbI",
+  "lang": "ar",
+  "purpose": "AR documentary 45 min, human captions, same-language output",
+  "expected": "captions_manual; no translation",
+  "order": null,
+  "run_at": "2026-12-23T21:21:15",
+  "status": "ok",
+  "first_run_s": 14.05,
+  "cached_run_s": 0.0013,
+  "cache_hit": true,
+  "title": "الذكاء الاصطناعي ومستقبل الإنسان",
+  "duration_min": 45.4,
+  "source": "captions_manual",
+  "models": null,
+  "transcript_lang": "ar",
+  "quality": "high",
+  "chain": "captions:ok",
+  "segments": 360,
+  "longest_line_s": 9.8,
+  "evidence": {},
+  "words_per_min": 84.0,
+  "translated": false,
+  "key_points": 7,
+  "summary_model": "gemini-3.6-flash",
+  "timing": {
+    "preflight": 0.4,
+    "transcript": 2.37,
+    "translation": 0.0,
+    "summary": 11.27,
+    "total": 14.04
+  },
+  "cost_usd": 0.01632,
+  "unpriced_models": [],
+  "api_calls": 1,
+  "warnings": [
+    "Split 1 transcript line(s) longer than 10 s; times inside those lines are estimated from text length (approximate).",
+    "Transcript is already in 'ar'; no translation needed."
+  ]
+}

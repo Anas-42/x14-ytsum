@@ -1,0 +1,58 @@
+{
+  "video": "ZXfhxq-0fgE",
+  "title": "لماذا تُماطِل حتى عندما تشعُر بالسوء",
+  "note": "TED-Ed Arabic explainer (narrated, MSA)",
+  "window": [
+    0,
+    347
+  ],
+  "systems": {
+    "youtube_auto": {
+      "wer": 0.2552,
+      "cer": 0.1801,
+      "ref_words": 631,
+      "hyp_words": 616,
+      "time_s": null,
+      "cost_usd": 0.0
+    },
+    "gemini_video": {
+      "wer": 0.2139,
+      "cer": 0.1422,
+      "ref_words": 631,
+      "hyp_words": 640,
+      "time_s": 18.8,
+      "cost_usd": 0.01279,
+      "warnings": []
+    },
+    "groq_whisper": {
+      "wer": 0.3994,
+      "cer": 0.32,
+      "ref_words": 631,
+      "hyp_words": 521,
+      "time_s": 11.3,
+      "cost_usd": 0.01066,
+      "warnings": [
+        "Dropped 3 Whisper segment(s) flagged as non-speech/hallucination."
+      ]
+    },
+    "deepgram": {
+      "wer": 0.2282,
+      "cer": 0.1476,
+      "ref_words": 631,
+      "hyp_words": 640,
+      "time_s": 12.1,
+      "cost_usd": 0.0248,
+      "warnings": []
+    },
+    "gemini_transcribe": {
+      "wer": 0.2124,
+      "cer": 0.1391,
+      "ref_words": 631,
+      "hyp_words": 641,
+      "time_s": 14.4,
+      "cost_usd": 0.01831,
+      "warnings": []
+    }
+  },
+  "reference_words": 631
+}

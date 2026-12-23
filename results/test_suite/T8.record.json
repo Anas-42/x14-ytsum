@@ -1,0 +1,57 @@
+{
+  "id": "T8",
+  "video": "9hz6WiWEBA4",
+  "lang": "en",
+  "purpose": "AR lesson, NO captions, Gemini excluded (simulated outage) → 2nd fallback",
+  "expected": "captions failed → audio_asr (download + Deepgram)",
+  "order": [
+    "captions",
+    "audio_asr"
+  ],
+  "run_at": "2026-12-23T21:24:26",
+  "status": "ok",
+  "first_run_s": 60.43,
+  "cached_run_s": 0.0017,
+  "cache_hit": true,
+  "title": "أسهل شرح درس التمييز نحو الصف الثانى الإعدادى الترم الثانى",
+  "duration_min": 16.6,
+  "source": "audio_asr",
+  "models": "deepgram:nova-3",
+  "transcript_lang": "ar",
+  "quality": "medium",
+  "chain": "captions:failed → audio_asr:ok",
+  "segments": 208,
+  "longest_line_s": 10.0,
+  "evidence": {
+    "downloaded_file": "audio.webm",
+    "downloaded_bytes": 15436168,
+    "download_seconds": 24.39,
+    "downloaded_audio_seconds": 994.8,
+    "video_duration_seconds": 995.0,
+    "speech_audio_seconds": 994.8,
+    "chunks": 2,
+    "asr_providers_per_chunk": [
+      "deepgram:nova-3",
+      "deepgram:nova-3"
+    ],
+    "asr_audio_seconds_billed": 1004.9,
+    "audio_deleted_after_use": true
+  },
+  "words_per_min": 159.0,
+  "translated": true,
+  "key_points": 8,
+  "summary_model": "gemini-3.6-flash",
+  "timing": {
+    "preflight": 0.45,
+    "transcript": 36.05,
+    "translation": 19.39,
+    "summary": 4.53,
+    "total": 60.42
+  },
+  "cost_usd": 0.11921,
+  "unpriced_models": [],
+  "api_calls": 6,
+  "warnings": [
+    "Audio was downloaded from YouTube (conflicts with YouTube ToS; PoC fallback only). Audio deleted after use."
+  ]
+}

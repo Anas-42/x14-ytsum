@@ -1,0 +1,57 @@
+{
+  "id": "T9",
+  "video": "JTBWXcLXKD8",
+  "lang": "en",
+  "purpose": "AR (Gulf) talk, no language set on YouTube, Audio method only (regression: was false NO_SPEECH)",
+  "expected": "audio_asr ok; language ar (guessed from title); lines ≤ 10 s",
+  "order": [
+    "audio_asr"
+  ],
+  "run_at": "2026-12-23T21:25:26",
+  "status": "ok",
+  "first_run_s": 49.92,
+  "cached_run_s": 0.0013,
+  "cache_hit": true,
+  "title": "ايش بتسوي لو صحيت بجزيرة لحالك؟",
+  "duration_min": 10.2,
+  "source": "audio_asr",
+  "models": "deepgram:nova-3",
+  "transcript_lang": "ar",
+  "quality": "medium",
+  "chain": "audio_asr:ok",
+  "segments": 111,
+  "longest_line_s": 10.0,
+  "evidence": {
+    "downloaded_file": "audio.webm",
+    "downloaded_bytes": 10485835,
+    "download_seconds": 16.9,
+    "downloaded_audio_seconds": 614.1,
+    "video_duration_seconds": 615.0,
+    "speech_audio_seconds": 614.1,
+    "chunks": 2,
+    "asr_providers_per_chunk": [
+      "deepgram:nova-3",
+      "deepgram:nova-3"
+    ],
+    "asr_audio_seconds_billed": 624.2,
+    "audio_deleted_after_use": true
+  },
+  "words_per_min": 126.0,
+  "translated": true,
+  "key_points": 7,
+  "summary_model": "gemini-3.6-flash",
+  "timing": {
+    "preflight": 0.94,
+    "transcript": 25.06,
+    "translation": 19.81,
+    "summary": 4.1,
+    "total": 49.91
+  },
+  "cost_usd": 0.07024,
+  "unpriced_models": [],
+  "api_calls": 5,
+  "warnings": [
+    "YouTube has no spoken-language setting for this video; assumed 'ar' from the title's script.",
+    "Audio was downloaded from YouTube (conflicts with YouTube ToS; PoC fallback only). Audio deleted after use."
+  ]
+}

@@ -1,0 +1,102 @@
+/* Design tokens — the only place raw visual values live (DESIGN.md §3).
+   Components in app.css reference these variables, never literal colours/sizes. */
+
+:root {
+  /* ---- Level 1: palette (never used directly by components) ---- */
+  --brand-50: #EEF4FF;  --brand-100: #D9E6FF; --brand-300: #8DABFF;
+  --brand-500: #3B6BFF; --brand-600: #2B55E0; --brand-700: #1F42B8;
+
+  --neutral-0: #FFFFFF;   --neutral-50: #F8FAFC;  --neutral-100: #F1F5F9; --neutral-200: #E2E8F0;
+  --neutral-400: #94A3B8; --neutral-500: #64748B; --neutral-700: #334155; --neutral-800: #1E293B;
+  --neutral-900: #0F172A; --neutral-950: #080C17;
+
+  --success-500: #16A34A; --warning-500: #F59E0B; --error-500: #DC2626; --info-500: #0EA5E9;
+
+  /* ---- Typography (DESIGN.md §3.2) ---- */
+  --font-latin: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Geeza Pro", sans-serif;
+
+  --fs-display: 2rem;      --lh-display: 1.2;
+  --fs-h1: 1.5rem;         --lh-h1: 1.25;
+  --fs-h2: 1.25rem;        --lh-h2: 1.3;
+  --fs-h3: 1.0625rem;      --lh-h3: 1.35;
+  --fs-body-lg: 1rem;      --lh-body: 1.5;
+  --fs-body: 0.875rem;
+  --fs-caption: 0.75rem;   --lh-caption: 1.4;
+  --fs-overline: 0.6875rem; --ls-overline: 0.05em;
+  --fs-button: 0.9375rem;
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  /* ---- Spacing, 4-pt grid (DESIGN.md §3.3) ---- */
+  --sp-xxs: 2px; --sp-xs: 4px; --sp-sm: 8px; --sp-md: 12px; --sp-lg: 16px;
+  --sp-xl: 24px; --sp-xxl: 32px; --sp-xxxl: 48px;
+
+  /* ---- Radius (DESIGN.md §3.4) ---- */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 999px;
+
+  /* ---- Motion (DESIGN.md §3.6) ---- */
+  --dur-instant: 100ms; --dur-fast: 200ms; --dur-normal: 300ms; --dur-slow: 450ms;
+  --ease-standard: cubic-bezier(0.33, 1, 0.68, 1);   /* easeOutCubic */
+  --ease-enter: cubic-bezier(0.25, 1, 0.5, 1);       /* easeOutQuart */
+  --ease-exit: cubic-bezier(0.32, 0, 0.67, 0);       /* easeInCubic */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* easeOutBack — sparingly */
+
+  /* ---- Sizes ---- */
+  --tap: 44px;            /* minimum tap target (DESIGN.md §12) */
+  --control-lg: 52px; --control-md: 44px; --control-sm: 36px;
+  --appbar-h: 64px;
+  --content-max: 1200px; --composer-max: 760px;
+}
+
+/* ---- Level 2: semantic colours, light ---- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --c-bg: var(--neutral-50);
+  --c-surface: var(--neutral-0);
+  --c-surface-muted: var(--neutral-100);
+  --c-border: var(--neutral-200);
+  --c-card-border: transparent;           /* light mode: depth from shadow */
+  --c-text: var(--neutral-900);
+  --c-text-2: var(--neutral-500);         /* 4.8:1 on white */
+  --c-text-3: var(--neutral-400);         /* decorative / placeholder only */
+  --c-primary: var(--brand-500);
+  --c-primary-hover: var(--brand-600);
+  --c-primary-text: var(--brand-600);     /* brand used as small text: ≥4.5:1 */
+  --c-on-primary: var(--neutral-0);
+  --c-primary-soft: var(--brand-50);
+  --c-success: var(--success-500); --c-success-text: #15803D; --c-success-soft: rgba(22, 163, 74, 0.10);
+  --c-warning: var(--warning-500); --c-warning-text: #B45309; --c-warning-soft: rgba(245, 158, 11, 0.12);
+  --c-error: var(--error-500);     --c-error-text: #B91C1C;   --c-error-soft: rgba(220, 38, 38, 0.08);
+  --c-info: var(--info-500);
+  --c-appbar: rgba(248, 250, 252, 0.82);
+  --c-skeleton: var(--neutral-100); --c-skeleton-shine: var(--neutral-0);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.10);
+}
+
+/* ---- Level 2: semantic colours, dark (not inverted light — lifted surfaces, borders not shadows) ---- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: var(--neutral-950);
+  --c-surface: var(--neutral-900);
+  --c-surface-muted: var(--neutral-800);
+  --c-border: var(--neutral-700);
+  --c-card-border: var(--neutral-800);
+  --c-text: var(--neutral-50);
+  --c-text-2: var(--neutral-400);
+  --c-text-3: var(--neutral-500);
+  --c-primary: var(--brand-500);
+  --c-primary-hover: #5580FF;
+  --c-primary-text: var(--brand-300);
+  --c-on-primary: var(--neutral-0);
+  --c-primary-soft: rgba(59, 107, 255, 0.15);
+  --c-success: var(--success-500); --c-success-text: #4ADE80; --c-success-soft: rgba(22, 163, 74, 0.16);
+  --c-warning: var(--warning-500); --c-warning-text: #FBBF24; --c-warning-soft: rgba(245, 158, 11, 0.14);
+  --c-error: var(--error-500);     --c-error-text: #F87171;   --c-error-soft: rgba(220, 38, 38, 0.14);
+  --c-info: var(--info-500);
+  --c-appbar: rgba(8, 12, 23, 0.78);
+  --c-skeleton: var(--neutral-800); --c-skeleton-shine: var(--neutral-700);
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytsum"
+version = "0.1.0"
+description = "YouTube transcript, translation and timestamped summary pipeline with automatic fallbacks (PoC)"
+requires-python = ">=3.11"
+dependencies = [
+    "youtube-transcript-api>=1.2.6",
+    "google-genai>=3.12",
+    "groq>=1.7",
+    "httpx>=0.28",
+    "python-dotenv>=1.0",
+    "yt-dlp>=2025.1",  # audio download for the last-resort ASR fallback (needs ffmpeg on PATH)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls real external APIs (needs keys + network)"]
+
+[tool.setuptools.package-data]
+ytsum = ["static/*.html", "static/*.css", "static/*.js", "static/fonts/*"]

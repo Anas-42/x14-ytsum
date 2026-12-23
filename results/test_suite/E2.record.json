@@ -1,0 +1,16 @@
+{
+  "id": "E2",
+  "video": "AAAAAAAAAAA",
+  "lang": "en",
+  "purpose": "Non-existent / private / removed video",
+  "expected": "VIDEO_UNAVAILABLE",
+  "order": null,
+  "run_at": "2026-12-23T21:26:22",
+  "status": "error",
+  "code": "VIDEO_UNAVAILABLE",
+  "message": "Video is private, removed, or does not exist.",
+  "first_run_s": 0.45,
+  "attempts": null,
+  "repeat_code": "VIDEO_UNAVAILABLE",
+  "repeat_s": 0.0005
+}

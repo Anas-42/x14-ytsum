@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ytsum — YouTube summary</title>
+<script>
+  /* Resolve theme + UI language before first paint (no flash of wrong theme/direction). */
+  (function () {
+    var q = new URLSearchParams(location.search), d = document.documentElement;
+    var pref = q.get("theme") || localStorage.getItem("ytsum.theme") || "system";
+    var dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    d.dataset.theme = dark ? "dark" : "light";
+    var ui = q.get("ui") || localStorage.getItem("ytsum.ui") || "en";
+    d.lang = ui === "ar" ? "ar" : "en"; d.dir = ui === "ar" ? "rtl" : "ltr";
+  })();
+</script>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div id="offline" class="offline" role="status"></div>
+  <header class="appbar" id="appbar">
+    <div class="appbar-inner">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark" aria-hidden="true"></div>
+        <span class="brand-name">ytsum</span>
+        <span class="brand-tag t-caption" data-t="tagline"></span>
+      </div>
+      <button class="pill-btn" id="uiToggle" type="button"></button>
+      <button class="icon-btn" id="themeToggle" type="button"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card composer enter" aria-labelledby="heroTitle">
+      <div class="composer-intro">
+        <h1 class="t-display" id="heroTitle" data-t="heroTitle"></h1>
+        <p class="t-body-lg muted" data-t="heroSub"></p>
+      </div>
+      <form id="form" novalidate>
+        <label class="field-label" for="url" data-t="urlLabel"></label>
+        <div class="input-wrap" id="urlWrap">
+          <span id="urlIcon"></span>
+          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…" enterkeyhint="go">
+          <button class="icon-btn" id="clearUrl" type="button" hidden></button>
+        </div>
+        <div id="urlError" class="field-error" hidden></div>
+
+        <div class="options">
+          <div>
+            <span class="field-label" id="langLabel" data-t="outLabel"></span>
+            <div class="segmented" id="langSeg" role="group" aria-labelledby="langLabel" style="--n:2">
+              <span class="indicator"></span>
+              <button type="button" data-v="en">English</button>
+              <button type="button" data-v="ar" lang="ar">العربية</button>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="force">
+            <span class="track"><span class="thumb"></span></span>
+            <span class="switch-text"><span data-t="ignoreCache"></span><span class="t-caption" data-t="ignoreCacheHint"></span></span>
+          </label>
+        </div>
+
+        <div class="method">
+          <span class="field-label" id="methodLabel" data-t="methodLabel"></span>
+          <div class="segmented" id="methodSeg" role="group" aria-labelledby="methodLabel" style="--n:4">
+            <span class="indicator"></span>
+            <button type="button" data-v="auto"></button>
+            <button type="button" data-v="captions"></button>
+            <button type="button" data-v="gemini_video"></button>
+            <button type="button" data-v="audio_asr"></button>
+          </div>
+          <div class="method-hint t-caption" id="methodHint"></div>
+        </div>
+
+        <button class="btn btn-primary btn-lg" id="go" type="submit"></button>
+      </form>
+      <div style="margin-top: var(--sp-xl)">
+        <span class="t-overline" data-t="examples"></span>
+        <div class="chips" id="examples"></div>
+      </div>
+    </section>
+
+    <section id="out" aria-live="polite"></section>
+  </main>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+  <noscript><p style="text-align:center">This demo needs JavaScript.</p></noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>

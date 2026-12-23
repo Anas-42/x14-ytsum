@@ -1,0 +1,60 @@
+{
+  "video": "R78EMM01urw",
+  "title": "وليس للانسان الا ما سعى | islam warasne | TEDxPPU",
+  "note": "TEDx talk, Palestinian speaker (MSA/dialect mix)",
+  "window": [
+    0,
+    668
+  ],
+  "systems": {
+    "youtube_auto": {
+      "wer": 0.34,
+      "cer": 0.1672,
+      "ref_words": 1247,
+      "hyp_words": 1226,
+      "time_s": null,
+      "cost_usd": 0.0
+    },
+    "gemini_video": {
+      "wer": 0.3641,
+      "cer": 0.1976,
+      "ref_words": 1247,
+      "hyp_words": 1177,
+      "time_s": 24.5,
+      "cost_usd": 0.02962,
+      "warnings": [
+        "Recovered 42 segment(s) in skipped gap 0:03:25-0:11:08."
+      ]
+    },
+    "groq_whisper": {
+      "wer": 0.4627,
+      "cer": 0.2911,
+      "ref_words": 1247,
+      "hyp_words": 1031,
+      "time_s": 16.0,
+      "cost_usd": 0.02088,
+      "warnings": [
+        "Dropped 3 Whisper segment(s) flagged as non-speech/hallucination."
+      ]
+    },
+    "deepgram": {
+      "wer": 0.3448,
+      "cer": 0.1638,
+      "ref_words": 1247,
+      "hyp_words": 1222,
+      "time_s": 20.2,
+      "cost_usd": 0.04856,
+      "warnings": []
+    },
+    "gemini_transcribe": {
+      "wer": 0.3296,
+      "cer": 0.1587,
+      "ref_words": 1247,
+      "hyp_words": 1222,
+      "time_s": 24.7,
+      "cost_usd": 0.03526,
+      "warnings": []
+    }
+  },
+  "reference_words": 1247
+}

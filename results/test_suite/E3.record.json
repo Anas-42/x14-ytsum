@@ -1,0 +1,16 @@
+{
+  "id": "E3",
+  "video": "jfKfPfyJRdk",
+  "lang": "en",
+  "purpose": "24/7 live stream",
+  "expected": "VIDEO_TOO_LONG or LIVE_NOT_SUPPORTED",
+  "order": null,
+  "run_at": "2026-12-23T21:26:23",
+  "status": "error",
+  "code": "VIDEO_TOO_LONG",
+  "message": "Video is 33778.2 h long; the limit is 4.0 h.",
+  "first_run_s": 0.45,
+  "attempts": null,
+  "repeat_code": "VIDEO_TOO_LONG",
+  "repeat_s": 0.0008
+}

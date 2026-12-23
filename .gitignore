@@ -1,0 +1,46 @@
+# Secrets - never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local data / cache / downloaded audio
+data/
+*.sqlite
+*.db
+*.m4a
+*.mp3
+*.wav
+*.webm
+
+# OS
+.DS_Store
+
+# Word temp/lock files
+~$*
+
+# Personal notes (not part of submission)
+MY_PROGRESS_NOTES.md
+
+# Generated outputs. Ship only metric files (scores, timings, costs) as evidence; full transcripts of
+# third-party videos stay local (copyright) and can be regenerated with the scripts.
+results/*
+!results/benchmark/
+results/benchmark/*
+!results/benchmark/*.json
+results/benchmark/*_texts.json
+results/benchmark/*_captions.json
+!results/test_suite/
+results/test_suite/*
+!results/test_suite/*.record.json
+
+# Not part of the submission
+X14_Media_Technical_Test_Assignment.docx
+DESIGN.md
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
