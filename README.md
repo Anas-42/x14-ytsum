@@ -8,7 +8,7 @@ Paste a YouTube link, choose **English or Arabic** output, and get:
 - a **summary**: a short paragraph plus 4–8 **key points with timestamps**
 - **processing time** and **estimated cost** for each run
 
-Fallbacks are automatic. The tool tries **captions → Gemini (YouTube URL) → audio download + speech recognition** and records which steps were tried, why each one failed or was rejected, and which one was used. If no real speech can be found, it returns a clear error and does **not** make up a summary.
+Fallbacks are automatic. After a pre-flight check (step 0), the tool tries **step 1 captions → step 2 Gemini (YouTube URL) → step 3 audio download + speech recognition**. It records which steps were tried, why each one failed or was rejected, and which one was used. If no real speech can be found, it returns a clear error and does **not** make up a summary.
 
 | Document | What it contains |
 |---|---|
@@ -17,17 +17,65 @@ Fallbacks are automatic. The tool tries **captions → Gemini (YouTube URL) → 
 | [docs/PROVIDERS.md](docs/PROVIDERS.md) | Transcript and speech-recognition providers: prices, limits, recommendation, Arabic accuracy benchmark |
 | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | Feasibility experiments behind the design decisions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (also [.docx](docs/ARCHITECTURE.docx)) | Plan for running this at 500 videos/day (Task 2), 4 pages; full version in [ARCHITECTURE_DETAILED.md](docs/ARCHITECTURE_DETAILED.md) |
-| [TIME_LOG.docx](TIME_LOG.docx) | Actual time spent (11 h 14 min) |
+| [TIME_LOG.docx](TIME_LOG.docx) | Time log by activity |
+
+**Actual time spent: 11 h 14 min** (breakdown in TIME_LOG.docx).
+
+### Try it in 1 minute
+
+```bash
+git clone [TODO: repo URL] ytsum && cd ytsum
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+cp .env.example .env              # then set GEMINI_API_KEY=... in .env
+python -m ytsum "https://youtu.be/ZXfhxq-0fgE" --lang en
+```
+
+You will see the text source used, the fallback chain (which steps were tried and why), the summary with timestamped key points, and the processing time and estimated cost. A full JSON result and a readable `.md` report are saved in `results/`.
+
+### Results at a glance
+
+From [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) (real runs; costs are estimates at paid list prices).
+
+| ID | Language | Captions | Source used | Time (s) | Est. cost |
+|---|---|---|---|---|---|
+| T1 | English → Arabic output | human | `captions_manual` | 31.9 | $0.0426 |
+| T2 | Arabic → English output | human | `captions_manual` | 18.2 | $0.0147 |
+| T3 | Arabic (45 min) | human | `captions_manual` | 14.0 | $0.0163 |
+| T4 | Arabic, Egyptian (35 min) | auto only (rejected) | `gemini_video` | 50.7 | $0.1675 |
+| T5 | Arabic | none | `gemini_video` | 29.5 | $0.0640 |
+| T6 | English, **1 h 50 min (> 60 min)** | auto only | `captions_auto` | 10.0 | $0.0594 |
+| T7 | Arabic, **1 h 17 min (> 60 min)** | auto only (rejected) | `gemini_video` | 86.2 | $0.3711 |
+| T8 | Arabic (Gemini excluded to test step 3) | none | `audio_asr` (Deepgram) | 60.4 | $0.1192 |
+| T9 | Arabic, Gulf (audio method forced) | not checked (audio forced) | `audio_asr` (Deepgram) | 49.9 | $0.0702 |
+
+Total: 9 videos, 332.5 min of video, est. $0.93 (≈ $0.17 per video hour). Repeat requests are served from cache in under 0.01 s. The 4 error cases (no speech, unavailable, live/too long, invalid URL) are in the same file.
+
+### Assumptions and incomplete functionality
+
+- **YouTube blocking:** caption scraping and audio download were blocked on several networks during testing. Live tests are skipped when that happens. Production would need a caption vendor or a proxy.
+- **Audio download conflicts with YouTube's Terms of Service.** It is in the PoC for demo and benchmarking only.
+- **Arabic accuracy is about 30 % WER** on a small sample (2 videos, 1,878 words). The reference captions rewrite dialect as Modern Standard Arabic, so the numbers are a ranking, not absolute quality.
+- **Timestamps inside split lines are estimated**, but only for caption and Gemini lines longer than 10 s. Summary faithfulness is checked by validation rules, not scored independently.
+- **Costs are estimates** from token and audio usage at list prices. Storage is SQLite with a single process: this is a PoC, not production-ready.
+
+Details: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ---
 
 ## 1. Setup
 
-**Requirements:** Python ≥ 3.11 (developed on 3.13, macOS/Apple Silicon) and **ffmpeg** on your PATH. ffmpeg is used by the audio fallback; on macOS run `brew install ffmpeg`.
+**Requirements:** Python ≥ 3.11 and **ffmpeg** on your PATH (used by the audio fallback). Developed and tested on macOS (Apple Silicon, Python 3.13) only.
+
+| OS | Install ffmpeg |
+|---|---|
+| macOS | `brew install ffmpeg` |
+| Linux (Debian/Ubuntu) | `sudo apt install ffmpeg` |
+| Windows | `winget install Gyan.FFmpeg` or `choco install ffmpeg` |
 
 ```bash
-git clone <this repo> && cd ytsum
-python3 -m venv .venv && source .venv/bin/activate
+git clone [TODO: repo URL] ytsum && cd ytsum
+python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 cp .env.example .env        # then add your keys (see below)
 ```
@@ -36,13 +84,19 @@ cp .env.example .env        # then add your keys (see below)
 
 | Key | Used for | Needed? | Free tier |
 |---|---|---|---|
-| `GEMINI_API_KEY` | Gemini video transcription (fallback 1), translation, summary | **Required** | Yes ([Google AI Studio](https://aistudio.google.com/apikey)) |
-| `YOUTUBE_API_KEY` | Pre-flight check: title, duration, privacy, live status, whether captions exist | Recommended (falls back to oEmbed without it) | Yes (YouTube Data API v3, 10,000 units/day) |
-| `DEEPGRAM_API_KEY` | Speech recognition (fallback 2, first choice) | For the audio fallback | $200 free credit |
-| `GROQ_API_KEY` | Whisper large-v3 speech recognition (fallback 2, backup) | For the audio fallback | Yes |
+| `GEMINI_API_KEY` | Gemini video transcription (step 2), translation, summary | **Required** | Yes ([Google AI Studio](https://aistudio.google.com/apikey)) |
+| `YOUTUBE_API_KEY` | Pre-flight (step 0): title, duration, privacy, live status, caption availability where the API reports it | Recommended (falls back to oEmbed without it) | Yes (YouTube Data API v3, 10,000 units/day) |
+| `DEEPGRAM_API_KEY` | Speech recognition (step 3, first choice) | For the audio fallback | $200 free credit |
+| `GROQ_API_KEY` | Whisper large-v3 speech recognition (step 3, backup) | For the audio fallback | Yes |
 | `YOUTUBE_PROXY` | Optional proxy for YouTube requests only | Optional | – |
 
-Free tiers are enough to run everything. See [docs/PROVIDERS.md](docs/PROVIDERS.md) for which paid plans are recommended for production and why.
+Free tiers are enough to run the PoC and the test suite. Long videos use many 5-minute Gemini windows and may hit free-tier rate limits (see `GEMINI_MAX_RPM`). Production needs the Gemini paid tier.
+
+**Paid providers (production):**
+- The **Gemini paid tier is required**.
+- A **caption vendor** (e.g. Supadata), **Deepgram** and a **residential proxy** are optional, and only needed for the caption-vendor and audio paths.
+
+Prices and reasons are in [docs/PROVIDERS.md](docs/PROVIDERS.md).
 
 ---
 
@@ -80,17 +134,19 @@ python scripts/run_test_suite.py            # re-run the real-video test suite �
 python scripts/run_test_suite.py --only T9  # one case
 ```
 
+The offline suite was checked on a clean clone with no `.env`, no keys and network access blocked: 126 passed. One test uses ffmpeg and is skipped if ffmpeg is not installed.
+
 ---
 
 ## 3. How it works
 
 ```
-URL ─► pre-flight (YouTube Data API: exists? private? live? too long? captions?)
+URL ─► step 0  pre-flight (YouTube Data API: exists? private? live? too long? caption availability where reported)
      ─► cache hit? ──yes──► return instantly
      ─► transcript, with automatic fallback:
-          1. captions        human captions accepted; Arabic auto-captions treated as low quality (kept only as a backup)
-          2. gemini_video    Gemini reads the public YouTube URL in 5-min windows; silent gaps detected and refilled
-          3. audio_asr       yt-dlp audio → ffmpeg → Deepgram nova-3 (→ Groq Whisper) in 10-min chunks
+          step 1  captions       human captions accepted; Arabic auto-captions treated as low quality (kept only as a backup)
+          step 2  gemini_video   Gemini reads the public YouTube URL in 5-min windows; silent gaps detected and refilled
+          step 3  audio_asr      yt-dlp audio → ffmpeg → Deepgram nova-3 (→ Groq Whisper) in 10-min chunks
      ─► speech gate: too few real words → NO_SPEECH error (no summary)
      ─► lines capped at 10 s (exact word timings for audio; estimated split for long caption/Gemini lines)
      ─► translation line by line, timestamps preserved
@@ -110,7 +166,14 @@ URL ─► pre-flight (YouTube Data API: exists? private? live? too long? captio
 
 Definitive errors (unavailable, no speech, too long) are cached for a limited time. Temporary failures are never cached.
 
-**Settings** (environment variables): `SOURCE_ORDER` (default `captions,gemini_video,audio_asr`), `ASR_PROVIDERS`, `MAX_SEGMENT_S` (default 10), `ALLOW_AUDIO_DOWNLOAD`, `YTSUM_CACHE_PATH`, `GEMINI_MAX_RPM`, `MAX_PARALLEL_WINDOWS`.
+**Settings** (environment variables):
+- `SOURCE_ORDER` (default `captions,gemini_video,audio_asr`)
+- `ALLOW_AUDIO_DOWNLOAD` (default `true`: on in the PoC for demo and benchmarking, off in the production design)
+- `ASR_PROVIDERS`
+- `MAX_SEGMENT_S` (default 10)
+- `YTSUM_CACHE_PATH`
+- `GEMINI_MAX_RPM` (default 10)
+- `MAX_PARALLEL_WINDOWS` (default 3)
 
 ### Project layout
 
@@ -134,6 +197,8 @@ benchmark/arabic_wer.py       Arabic word-error-rate benchmark across speech-rec
 
 ## 4. Compliance note
 
-The **audio fallback downloads YouTube audio**, which conflicts with the YouTube Terms of Service. It is included in this PoC as the last resort and for benchmarking. Every transcript it produces carries a warning, and the audio file is deleted right after transcription. It can be turned off with `ALLOW_AUDIO_DOWNLOAD=false`. Production options are discussed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The **audio fallback (step 3) downloads YouTube audio**, which conflicts with the YouTube Terms of Service. In this PoC it is **on by default** (`ALLOW_AUDIO_DOWNLOAD=true`) for demo and benchmarking, as the last resort. In the production design it is **off by default** until a legal review. Every transcript it produces carries a warning, and the audio file is deleted right after transcription. Turn it off with `ALLOW_AUDIO_DOWNLOAD=false`. Production options are discussed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 No API keys or credentials are included in this repository.
+
+Proof of concept for a technical assessment; not production-ready.
