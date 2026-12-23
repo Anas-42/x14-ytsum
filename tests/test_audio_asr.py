@@ -69,6 +69,11 @@ def test_deepgram_no_rerun_when_detection_is_supported_or_language_given(monkeyp
     assert calls == [None, "ar"]  # no extra calls
 
 
+import shutil as _shutil  # noqa: E402
+import pytest as _pytest  # noqa: E402
+
+
+@_pytest.mark.skipif(_shutil.which("ffmpeg") is None, reason="needs ffmpeg on PATH")
 def test_fetch_records_download_evidence(monkeypatch, tmp_path):
     """Real ffmpeg/ffprobe on a generated 3 s tone; only the YouTube download and the ASR API are faked."""
     import shutil
