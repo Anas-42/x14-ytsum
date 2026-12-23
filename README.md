@@ -21,17 +21,28 @@ Fallbacks are automatic. After a pre-flight check (step 0), the tool tries **ste
 
 **Actual time spent: 11 h 14 min** (breakdown in TIME_LOG.docx).
 
-### Try it in 1 minute
+### Try it in 1 minute (web demo)
 
 ```bash
 git clone [TODO: repo URL] ytsum && cd ytsum
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env              # then set GEMINI_API_KEY=... in .env
-python -m ytsum "https://youtu.be/ZXfhxq-0fgE" --lang en
+cp .env.example .env              # then set GEMINI_API_KEY=... in .env (free key: https://aistudio.google.com/apikey)
+python -m ytsum.web               # opens http://127.0.0.1:8000 in your browser
 ```
 
-You will see the text source used, the fallback chain (which steps were tried and why), the summary with timestamped key points, and the processing time and estimated cost. A full JSON result and a readable `.md` report are saved in `results/`.
+Then, in the browser:
+
+1. Click an example under **Try an example**, or paste any YouTube link.
+2. Choose **English** or **العربية** and press **Summarize**.
+3. You get the summary, key points with timestamps (click one to jump the video), the full transcript and translation, the **text source** used, the **processing time** and the **estimated cost**.
+4. Open **"How this result was produced"** to see the fallback chain: which steps were tried and why.
+
+No command line is needed after this. To force one method (Captions, Gemini or Audio) instead of the automatic chain, use **Transcript method**.
+
+![Web demo: summary with timestamped key points, source, time and cost](docs/web-demo.png)
+
+Prefer the command line? `python -m ytsum "https://youtu.be/ZXfhxq-0fgE" --lang en` prints the same result (see section 2).
 
 ### Results at a glance
 
