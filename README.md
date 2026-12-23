@@ -34,7 +34,7 @@ Fallbacks are automatic. After a pre-flight check (step 0), the tool tries **ste
 ### Try it in 1 minute (web demo)
 
 ```bash
-git clone [TODO: repo URL] ytsum && cd ytsum
+git clone https://github.com/Anas-42/x14-ytsum.git && cd x14-ytsum
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env              # then set GEMINI_API_KEY=... in .env (free key: https://aistudio.google.com/apikey)
@@ -95,7 +95,7 @@ Details: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 | Windows | `winget install Gyan.FFmpeg` or `choco install ffmpeg` |
 
 ```bash
-git clone [TODO: repo URL] ytsum && cd ytsum
+git clone https://github.com/Anas-42/x14-ytsum.git && cd x14-ytsum
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 cp .env.example .env        # then add your keys (see below)
