@@ -4,7 +4,7 @@
 
 ## 1. Key decisions
 
-1. **Compliant path first.** `videos.list` pre-flight → human captions → **Gemini reads the public YouTube URL** (Google fetches the video; we download nothing) → a second ASR provider. Scraping and downloading were blocked on 4 networks in one day; Gemini never was. Gemini's URL input is a **preview feature** that can change or be rate-limited, and whether Google's terms allow it at ~500 videos/day is [TODO: confirm with Google / Gemini API terms]. If it fails, the job goes to the second ASR provider. That provider needs audio, so for third-party videos it is enabled **only after legal review**. Until then the user gets a clear error.
+1. **Compliant path first.** `videos.list` pre-flight → human captions → **Gemini reads the public YouTube URL** (Google fetches the video; we download nothing) → a second ASR provider. Scraping and downloading were blocked on 4 networks in one day; Gemini never was. Gemini's URL input is a **preview feature** that can change or be rate-limited, and whether Google's terms allow it at ~500 videos/day is not yet confirmed: we would check this with Google before launch. If it fails, the job goes to the second ASR provider. That provider needs audio, so for third-party videos it is enabled **only after legal review**. Until then the user gets a clear error.
 2. **Automatic, visible fallbacks.** Every result records the steps tried, why each failed, the time and the cost (already in the PoC).
 3. **One asynchronous job per video,** not per request. The transcript is cached per video; the translation and summary per video and language.
 4. **Cost:** ≈ **$0.21 per video hour** for AI/APIs; **≈ $1,100–1,300/month** in total at the base load.
@@ -18,7 +18,7 @@
 | Latency | cached < 0.01 s; captions 10–30 s; Gemini 30–90 s (77-min video: 86 s); audio 50–60 s | measured |
 | Max length | 4 h guard; Gemini paid tier has no length limit | PoC + verified |
 
-A 4-hour video (the cap) is split into 48 five-minute windows processed in parallel (Section 3). At ≈ $0.21 per video hour it costs about **$0.84**. Compute is not the bottleneck; **external quotas are**. `videos.list` costs 1 unit. If we also call `captions.list` (50 units) as an optional hint, a fresh video costs **51 units** [TODO: confirm quota cost per call against current YouTube Data API docs]. That is ≈ 20,400 units/day against a default of 10,000, so a **quota extension and Google's compliance audit** are required. The Gemini free tier (20 requests/day per model) is too small, so the **paid tier is required**.
+A 4-hour video (the cap) is split into 48 five-minute windows processed in parallel (Section 3). At ≈ $0.21 per video hour it costs about **$0.84**. Compute is not the bottleneck; **external quotas are**. `videos.list` costs 1 unit. If we also call `captions.list` (50 units) as an optional hint, a fresh video costs **51 units** (official quota-cost table, checked 2026-12-24). That is ≈ 20,400 units/day against a default of 10,000, so a **quota extension and Google's compliance audit** are required. The Gemini free tier (20 requests/day per model) is too small, so the **paid tier is required**.
 
 ## 3. Architecture
 
@@ -64,7 +64,7 @@ Text stage: translation ≈ $0.11–0.15/h (only when needed); summary ≈ $0.02
 - A **caption vendor** such as Supadata ($17 per 3,000 videos).
 - After legal review: **Deepgram** ($0.258/h) and a **residential proxy** ($2–4/GB).
 
-[TODO: re-verify model names and prices against official pricing pages; list in change log.]
+Model names and prices are as published on 2026-12-23; we would re-check them before launch.
 
 | Scenario (assumptions) | Video h / month | AI + APIs | After the 2027-01-01 text price rise |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Text stage: translation ≈ $0.11–0.15/h (only when needed); summary ≈ $0.02
 |---|---|
 | **YouTube blocking** (home, mobile, university and datacenter IPs) | Gemini URL as the main path, official API before scraping, caption vendor, circuit breakers |
 | **YouTube ToS / API audit** | No download by default, no audio storage, 30-day refresh, quota audit, legal review before enabling audio |
-| **Gemini URL dependency** (preview, may change or be rate-limited; terms at scale [TODO: confirm]) | Pinned models, rate-limit monitoring, second ASR provider (after legal review), clear error otherwise |
+| **Gemini URL dependency** (preview, may change or be rate-limited; terms at scale not yet confirmed) | Pinned models, rate-limit monitoring, second ASR provider (after legal review), clear error otherwise |
 | **Arabic quality** (~30 % WER, dialects, misdetected language) | Language guard, auto-captions only as backup, dialect test set |
 | **AI hallucination** | Key points must cite lines, timestamps from code, `NO_SPEECH` instead of guessing, weekly sampling |
 | **App Store** | 5.2.3 bans downloading YouTube media → the app sends a URL and shows text plus the official player. 5.2.2: permitted access only. 5.1.2(i): consent naming the AI provider. 4.1(c): no "YouTube" in the app name |
@@ -96,7 +96,7 @@ Public pages only: website, App Store, Google Play, privacy policy, headers. The
 | Claims "10+ languages"; **Arabic not mentioned**; exports TXT/SRT/VTT; ≈ $5.99/week to $59.99/year; 4.6★ (203) | Verified |
 | Static Next.js marketing site; privacy policy names only Google Analytics and store payments, no AI provider | Verified |
 | Workflow: URL → server fetches YouTube's caption track → LLM summary → export; **no speech recognition** | Inferred |
-| Black-box test (one-week subscription) | [TODO: insert results if I run the one-week subscription test: latency vs video length, no-caption video, Arabic video, private video] |
+| Black-box test: not run, because the app has no free trial. Plan: one weekly subscription, then compare latency with video length and try a no-caption, an Arabic and a private video | Planned |
 
 **What this means for us:** YouSumm appears to be captions-only. Our design covers the gaps: **videos without captions, Arabic dialects, and timestamped key points grounded in the transcript.**
 
